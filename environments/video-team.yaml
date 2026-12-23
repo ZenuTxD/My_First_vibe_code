@@ -1,0 +1,5 @@
+name: video-team
+# Unrestricted: the researcher's web tools can only reach sites this allows, and its sites aren't known in advance.
+config:
+  type: cloud
+  networking: {type: unrestricted}
