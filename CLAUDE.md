@@ -22,11 +22,16 @@ Check for `ffmpeg`, `ffprobe`, Python 3 and the Python package Pillow. Say what 
 ## CapCut
 The normal handoff is the `for-capcut/` folder that video-editor makes. Always make it, even when you also use the tool below.
 
-Only when the user asks for a ready-made CapCut project, you (never a helper) may use the unofficial `capcut-cli` (npm, version 0.39.2, needs Node 18 or later). It writes CapCut's undocumented project files, so:
-- Ask for the version shown in CapCut first. The tool's notes report 9.5 and 9.8 as opening its projects, and it refuses to write 10.x. On 10.x or later, use the folder instead.
+Only when the user asks for it, you (never a helper) may use the unofficial `capcut-mcp` (github.com/sonpham8840-dot/capcut-mcp). It writes CapCut's undocumented project files and controls the mouse and keyboard, so:
+- Use only commit `cc72191`, the one whose riskiest code was read. Download it as a ZIP, not with `git clone`, so it cannot update itself. Ask before moving to a newer one.
+- The user has Windows and CapCut 10.0.7 beta. The tool's author tested Windows only on CapCut 10.0.0, so treat it as unproven.
 - Before the first use, have the user close CapCut, then copy the whole CapCut projects folder to a backup and check the copy.
-- Only create a new project (`capcut quickstart`, then `add-video`, `add-audio`). Never write to a project the user made. Run `capcut <command> --help` before using a command.
-- Never use `--force-write` or `caption --cloud`. If the tool refuses or CapCut will not open the result, stop and use the folder.
+- Run `capcut_ui_selfcheck` first, with no real project open. If a step fails, do not use the tools that control the CapCut window.
+- Only create and edit new projects whose names start with `claude-`. Never edit, rename or delete a project the user made.
+- Tell the user before it takes over the mouse and keyboard.
+- If it fails or CapCut will not open the result, stop and use the folder.
+
+Do not use `capcut-cli`: it refuses to write CapCut 10.x projects.
 
 ## Rules
 - Paid services such as ElevenLabs or Higgsfield: only you use them, never a helper. Say what will be sent and the cost if you can see it, and get a yes first.
