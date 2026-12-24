@@ -1,38 +1,32 @@
-# Video team
+# My video team
 
-Four Claude Managed Agents that research, make and edit videos. You talk to the leader; it runs the others.
+Four Claude agents that research, make and edit videos on your own computer. You chat with the leader; it runs the other three. You finish the video in CapCut.
 
 | File | What it is |
 |---|---|
-| `agents/leader.md` | Plans, delegates and checks |
-| `agents/deep-researcher.md` | Web research with sources |
-| `agents/video-maker.md` | Animated scenes, captions and music, made with code |
-| `agents/video-editor.md` | Cuts, joins, captions, sound and export |
-| `environments/video-team.yaml` | The sandbox they share |
-| `rubric.md` | The checklist the final video is graded on. Edit it to your taste |
-| `run.py` | Starts one job |
+| `CLAUDE.md` | The leader's instructions. Claude reads it by itself |
+| `.claude/agents/` | The researcher, the maker and the editor |
+| `checklist.md` | What a good video means to you. Edit this one |
+| `footage/` | Put your clips here |
+| `outputs/` | Finished videos appear here |
+| `hosted/` | A separate version that runs on Anthropic's servers. You can ignore it |
 
-## Setup (once)
+## Start
 
-```bash
-pip install -r requirements.txt
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-ant apply --dry-run -v agents/leader.md environments/video-team.yaml   # shows the plan, changes nothing
-ant apply agents/leader.md environments/video-team.yaml                # creates the team
-```
+1. Install the Claude desktop app and sign in. The Code tab needs a paid Claude plan.
+2. Open the **Code** tab, choose to work on this computer, and select this folder.
+3. Type: `Check my setup and tell me what is missing.`
+4. Put a clip in `footage/` and say what you want.
 
-Needs `ant` 2.18.0 or later. Commit the `claude-lock.json` it writes: without it, the next `ant apply` creates a second team. After you edit an agent file, run the last command again.
+## Finish in CapCut (desktop)
 
-## Use
+1. Make a new project and import everything in `outputs/<your job>/for-capcut/` except `captions.srt` and `order.txt`.
+2. Drag the numbered clips to the timeline in order, with no gaps. Put `music.wav` and `voice.wav` underneath, starting at 0:00.
+3. In the top menu choose **Captions > Add Captions** and pick `captions.srt`. Import it once only.
+4. Check the first, middle and last caption, then style, adjust and export.
 
-```bash
-python run.py "Explain how tides work in 45 seconds"
-python run.py "Cut this to a 30-second highlight with captions" holiday.mp4
-```
+Add captions before you change any cut: they are timed to the clips as delivered.
 
-Results land in `outputs/<session id>/`. Each clip can be up to 500 MB.
+## Privacy
 
-## Cost and privacy
-
-- Each job is capped at $10 (`BUDGET_CENTS` in `run.py`). It can go slightly over.
-- Clips are uploaded to your Anthropic account and stay there, with the session history, until you delete them.
+Footage and outputs are never saved to GitHub. Claude sees still frames and text from your clips. Anything you sync to CapCut's cloud is uploaded to CapCut.

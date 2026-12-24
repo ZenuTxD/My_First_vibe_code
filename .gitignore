@@ -1,3 +1,5 @@
+/footage/*
+!/footage/.gitkeep
 outputs/
 __pycache__/
 .venv/
